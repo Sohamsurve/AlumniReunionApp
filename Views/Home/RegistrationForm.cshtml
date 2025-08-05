@@ -1,0 +1,151 @@
+@model BComAlumniReunionApp.Models.tUsersDto
+
+@using Microsoft.AspNetCore.Mvc
+
+<body class="bg-image">
+    <div class="container-fluid mt-5">
+            <div class="row justify-content-center">
+                <div class="col-md-6">      
+                    <div class="card-header shadow text-center" style="background-color: white; border-radius: 10px;">
+                        <h1 class="display-6" style="font-weight: bold;">Register Your Self</h1>
+                    </div>
+                    <div class="card-body shadow" style="font-weight: bold;">
+                    <form id="admissionForm" asp-action="RegistrationForm" method="post" enctype="multipart/form-data">
+                        <div asp-validation-summary="All" class="text-danger"></div>
+                        <div class="mb-3 row mt-3">
+                            <div class="col-sm-3 mt-1" style="font-size: larger;" >
+                                <label for="name" class="form-label"> Name:</label>
+                            </div>
+                            
+                            <div class="col-sm-3">
+                                <input type="text" class="form-control" asp-for="sFirstName" placeholder="First">
+                                <span asp-validation-for="sFirstName" class="text-danger"></span>
+                            </div>
+                            <div class="col-sm-3">
+                                <input type="text" class="form-control"  asp-for="sMiddleName" placeholder="Middle">
+                                <span asp-validation-for="sMiddleName" class="text-danger"></span>
+                            </div>
+                            <div class="col-sm-3">   
+                                <input type="text" class="form-control" asp-for="sLastName" placeholder="Last">
+                                <span asp-validation-for="sLastName" class="text-danger"></span>
+                            </div>
+                            
+                            
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Select Gender:</label>
+                            <select class="form-select" id="gender" asp-for="sGender"   >
+                                <option value="">--Please choose an option--</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                            </select>
+                            <span asp-validation-for="sGender" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Date of Birth:</label>
+                            <input type="date" class="form-control" asp-for="dtDoB" required/>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="cDivision" class="form-label">Select Division:</label>
+                            <select class="form-select" id="div" asp-for="cDivision">
+                                <option value="">--Please choose an option--</option>
+                                <option value="A">A</option>
+                                <option value="B">B</option>
+                            </select>
+                            <span asp-validation-for="cDivision" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Mobile Number:</label>
+                            <input type="tel" class="form-control"  asp-for="sMobileNumber1" value="@ViewBag.MobileNumber" readonly style="background-color: #f8f9fa;">
+                            <span asp-validation-for="sMobileNumber1" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Alternate Mobile No:</label>
+                            <input type="tel" class="form-control" placeholder="9876453782"  asp-for="sMobileNumber2"   >
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email ID:</label>
+                            <input type="email" class="form-control"  asp-for="sEmailID" placeholder="abc@gmail.com"   >
+                            <span asp-validation-for="sEmailID" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Qualification:</label>
+                            <input type="text" class="form-control" placeholder="B.Com" asp-for="sQualification"   >
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="sMaritalStatus" class="form-label">Marital Status:</label>
+                            <select class="form-select" asp-for="sMaritalStatus">
+                                <option value="">--Please choose an option--</option>
+                                <option value="Married">Married</option>
+                                <option value="Unmarried">Unmarried</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="jNoOfChildren" class="form-label">Number of Childrens:</label>
+                            <input type="number" class="form-control" asp-for="jNoOfChildren" placeholder="0" min="0">
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="jCId" class="form-label">Current City:</label>
+                            <select class="form-select" asp-for="jCId">
+                                <option value="">--Please choose an option--</option>
+                                @foreach (var city in ViewBag.Cities)
+                                {
+                                    <option value="@city.jCId">@city.sCity</option>
+                                }
+                            </select>
+                            <span asp-validation-for="jCId" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="sProfessionalStatus" class="form-label">Professional Status:</label>
+                            <select class="form-select" asp-for="sProfessionalStatus" id="professionalStatus">
+                                <option value="">--Please choose an option--</option>
+                                <option value="Business" class="common">Business</option>
+                                <option value="Service" class="common">Service</option>
+                                <option value="Retired" class="common">Retired</option>
+                                <option value="Housewife" class="female">Housewife</option>
+                            </select>
+                            <span asp-validation-for="sProfessionalStatus" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Business or Company Name:</label>
+                            <input type="text" class="form-control" asp-for="sBusinessOrCompanyName" placeholder="ABC Pvt. Ltd.">
+                        </div>
+                       <div class="mb-3">
+                           <label class="form-label">Upload Recent Photo(2025):</label>
+                           <input type="file" class="form-control" name="Recent" accept="image/*" required />
+                       </div>
+                       <div class="mb-3">
+                           <label class="form-label">Upload Old Photo(2000):</label>
+                           <input type="file" class="form-control" name="Old" accept="image/*" required />
+                       </div>
+                       <div class="mb-3">
+                           <label class="form-label">Upload Family Photo:</label>
+                           <input type="file" class="form-control" name="Family" accept="image/*" required />
+                       </div>
+                      
+                        <button type="submit" class="btn btn-primary w-100">Submit</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @section Scripts {
+        @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+        <script>
+            function toggleStatusOptions() {
+                var gender = document.getElementById('gender').value;
+                var housewifeOption = document.querySelector('#professionalStatus .female');
+                if (gender === 'female') {
+                    housewifeOption.style.display = 'block';
+                } else {
+                    housewifeOption.style.display = 'none';
+                }
+            }
+            document.getElementById('gender').addEventListener('change', toggleStatusOptions);
+            window.onload = toggleStatusOptions;
+        </script>
+    }
+
+        
+</body>

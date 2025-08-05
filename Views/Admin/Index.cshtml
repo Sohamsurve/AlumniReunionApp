@@ -1,0 +1,201 @@
+@model List<BComAlumniReunionApp.Models.AdminViewModel>
+
+@Html.AntiForgeryToken()
+
+<div class="container-fluid mt-4">
+    <div class="row">
+        <div class="col-12">
+            <h1>Overview:</h1>
+        </div>
+    </div>
+    <div class="row mt-4">
+        <div class="col-sm-3 " >
+            <div class="card-header shadow">
+                <h2>📋 Total Requests:@Model.Count()</h2>
+            </div>
+        </div>
+         <div class="col-sm-3 ">
+            <div class="card-header shadow">
+                <h2>✔️  Approved:@Model.Count(u => u.sUserStatus == "Approved")</h2>
+            </div>
+        </div>
+         <div class="col-sm-3 ">
+            <div class="card-header shadow">
+                <h2>✖️ Rejected:@Model.Count(u => u.sUserStatus == "Rejected")</h2>
+            </div>
+        </div>
+         <div class="col-sm-3 ">
+            <div class="card-header shadow">
+            <h2>⏳ On Hold:@Model.Count(u => u.sUserStatus == "On Hold")</h2>
+        </div>
+    </div>
+    
+
+    <div class="row mt-4">
+        <h1>Requests</h1>
+    </div>
+    <div class="row" style="display: flex; justify-content: right; margin-bottom: 20px;">
+         <div class="col-sm-4">
+            <input type="search" class="form-control mb-3" id="searchInput" placeholder="Search by Name or City" onkeyup="filterUsers()" style="border: 1px solid black">
+         </div>
+         <div class="col-sm-3">
+
+            <select class="form-select mb-3" id="searchByDivision" onchange="filterUsersByDivision()" style="border: 1px solid black">
+                <option value=""> All Divisions</option>
+                @foreach (var division in Model.Select(u => u.cDivision).Distinct())
+                {
+                    if (division != null)
+                    {
+                        <option value="@division.ToLower()">@division</option>
+                    }
+                }
+            </select>
+         </div>
+    </div>
+   
+    <div class="row mt-4">
+        <div class="col-12">
+            @if (Model != null && Model.Any())
+            {
+                <table class="table table-hover text-center">
+                    <thead class="table-header card-header shadow">
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Gender</th>
+                            <th>Division</th>
+                            <th>Mobile Number</th>
+                            <th>Email</th>
+                            <th>City</th>
+                            <th>Status</th>
+                            <th>Admin Remark</th>
+                            <th>View Details</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="card-body shadow">
+                        @foreach (var user in Model)
+                        {
+                            <tr>
+                                <td>@user.jUId</td>
+                                <td>@user.sFirstName @user.sMiddleName @user.sLastName</td>
+                                <td>@user.sGender</td>
+                                <td>@user.cDivision</td>
+                                <td>@user.sMobileNumber1</td>
+                                <td>@user.sEmailID</td>
+                                <td>@user.sCity</td>
+                                <td>
+                                    @if(user.sUserStatus == "Approved"){
+                                        <span style="color:limegreen;">
+                                            @user.sUserStatus
+                                        </span>
+                                    }else if(user.sUserStatus == "Rejected"){
+                                        <span style="color:tomato;">
+                                            @user.sUserStatus
+                                        </span>
+                                    }else if(user.sUserStatus == "On Hold"){
+                                        <span style="color:orange;">
+                                            @user.sUserStatus
+                                        </span>
+                                    }else{
+                                        <span style="color:Black;">
+                                            @user.sUserStatus
+                                        </span>
+                                    }
+                                </td>
+                                <td>@user.sAdminRemark</td>
+                                <td>
+                                    <a href="@Url.Action("ViewDetails", "Admin", new { uId = user.jUId })" class="btn btn-sm btn-info">View</a> 
+                                </td>
+                                <td>
+                                    <div class="btn-group" role="group">
+                                        <button type="button" class="btn btn-sm btn-warning" onclick="updateStatus(@user.jUId, 'Approved')">✔️ Approve</button>
+                                        <button type="button" class="btn btn-sm btn-warning" style="margin-left: 5px; margin-right: 5px;" onclick="updateStatus(@user.jUId, 'Rejected')">✖️ Reject</button>
+                                        <button type="button" class="btn btn-sm btn-warning" onclick="updateStatus(@user.jUId, 'On Hold')">⏳ On Hold</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <div class="alert alert-info" role="alert">
+                    <h4 class="alert-heading">No Users Found</h4>
+                    <p>There are currently no registered users in the system.</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<script>
+    function updateStatus(userId, status) {
+        let adminRemark = '';
+        if (status === 'Rejected' || status === 'On Hold') {
+            adminRemark = prompt(`Please enter a remark for ${status.toLowerCase()} this user:`, '');
+            if (adminRemark === null) {
+                return; 
+            }
+        }
+        if (!confirm(`Are you sure you want to ${status.toLowerCase()} this user?`)) {
+            return;
+        }
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = '/Admin/UpdateUserStatus';
+        
+        form.innerHTML = `
+            <input type="hidden" name="uId" value="${userId}">
+            <input type="hidden" name="status" value="${status}">
+            <input type="hidden" name="adminRemark" value="${adminRemark}">
+            <input type="hidden" name="__RequestVerificationToken" value="${document.querySelector('input[name="__RequestVerificationToken"]').value}">
+        `;
+        
+        document.body.appendChild(form);
+        form.submit();
+    }
+
+    function filterUsers() {
+        const searchInput = document.getElementById('searchInput');
+        const filter = searchInput.value.toLowerCase();
+        const table = document.querySelector('table tbody');
+        const rows = table.querySelectorAll('tr');
+
+        rows.forEach(row => {
+            const cells = row.querySelectorAll('td');
+            const name = cells[1].textContent.toLowerCase();
+            const division = cells[3].textContent.toLowerCase();
+            const city = cells[6].textContent.toLowerCase();
+            
+
+            if (name.includes(filter) || 
+                division.includes(filter) || 
+                city.includes(filter)) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    }
+    function filterUsersByDivision() {
+        const searchInput = document.getElementById('searchByDivision');
+        const filter = searchInput.value.toLowerCase();
+        const table = document.querySelector('table tbody');
+        const rows = table.querySelectorAll('tr');
+
+        rows.forEach(row => {
+            const cells = row.querySelectorAll('td');
+            const division = cells[3].textContent.toLowerCase();
+            
+
+            if (division.includes(filter)) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    }
+</script>
+

@@ -1,0 +1,211 @@
+@model List<BComAlumniReunionApp.Models.tUsersDto>
+
+<div class="container-fluid mt-4">
+    <div class="row">
+        <div class=" row col-12">
+            <div class="col-sm-2">
+            <select class="form-select mb-3" id="searchByDivision" onchange="filterUsersByDivision()" style="border: 1px solid black">
+                <option value=""> All Divisions</option>
+                @foreach (var division in Model.Select(u => u.cDivision).Distinct())
+                {
+                    <option value="@division">@division</option>
+                }
+            </select>
+         </div>
+            <div class="col-sm-7">
+                <input type="search" class="form-control mb-3" id="searchInput" placeholder="Search by Name or City" onkeyup="filterUsers()">
+               
+            </div>
+            <div class="col-sm-3 text-end">
+                <a href="@Url.Action("PhotoGallery", "SignIn")" class="btn btn-primary" style="color: white;">
+                    View Photo Gallery
+                </a>
+            </div>
+        </div>
+         <div id="searchResults" class="mt-2"></div>
+        
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div id="userList" class="row">
+            @foreach (var user in Model)
+            {
+                var userPhotos = ViewBag.UserPhotos as Dictionary<int, List<BComAlumniReunionApp.Models.tPhotoDto>>;
+                var photos = userPhotos?.ContainsKey(user.jUId) == true ? userPhotos[user.jUId] : new List<BComAlumniReunionApp.Models.tPhotoDto>();
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card shadow h-100">
+         
+                        <div class="card-header text-center">
+                            @if (photos != null && photos.Any())
+                            {
+                                var firstPhoto = photos.First();
+                                <img src="data:image/@(firstPhoto.sPhotoType ?? "jpeg");base64,@Convert.ToBase64String(firstPhoto.abPhoto ?? new byte[0])" 
+                                     class="rounded-circle" width="100" height="100" style="object-fit: cover;" 
+                                     alt="@user.sFirstName @user.sLastName" />
+                                <h5 class="card-title text-center" style="font-weight: bold;">@user.sFirstName @user.sMiddleName @user.sLastName</h5>
+                            }
+                            else
+                            {
+                                <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center text-white" 
+                                     style="width: 100px; height: 100px; margin: 0 auto;">
+                                    <i class="fas fa-user fa-2x"></i>
+                                </div>
+                            }
+                        </div>
+
+
+                        <div class="card-body">
+                            
+                            
+                            <div class="user-details">
+                                <div class="row mb-2">
+                                    <div class="col-4"><strong>Gender:</strong></div>
+                                    <div class="col-8">@user.sGender</div>
+                                </div>
+                                
+                                @if (user.dtDoB != DateOnly.MinValue)
+                                {
+                                    <div class="row mb-2">
+                                        <div class="col-4"><strong>Birth Date:</strong></div>
+                                        <div class="col-8">@user.dtDoB.ToString("dd/MM/yyyy")</div>
+                                    </div>
+                                }
+                                
+                                <div class="row mb-2">
+                                    <div class="col-4"><strong>Division:</strong></div>
+                                    <div class="col-8">@user.cDivision</div>
+                                </div>
+                                
+                                <div class="row mb-2">
+                                    <div class="col-4"><strong>Mobile No:</strong></div>
+                                    <div class="col-8">@user.sMobileNumber1</div>
+                                </div>
+                                
+                                <div class="row mb-2">
+                                    <div class="col-4"><strong>Email:</strong></div>
+                                    <div class="col-8">@user.sEmailID</div>
+                                </div>
+                                
+                                @if (!string.IsNullOrEmpty(user.sQualification))
+                                {
+                                    <div class="row mb-2">
+                                        <div class="col-4"><strong>Education:</strong></div>
+                                        <div class="col-8">@user.sQualification</div>
+                                    </div>
+                                }
+                                
+                                @if (!string.IsNullOrEmpty(user.sMaritalStatus))
+                                {
+                                    <div class="row mb-2">
+                                        <div class="col-4"><strong>Status:</strong></div>
+                                        <div class="col-8">@user.sMaritalStatus</div>
+                                    </div>
+                                }
+                                
+                                @if (user.jNoOfChildren.HasValue && user.jNoOfChildren > 0)
+                                {
+                                    <div class="row mb-2">
+                                        <div class="col-4"><strong>Children:</strong></div>
+                                        <div class="col-8">@user.jNoOfChildren</div>
+                                    </div>
+                                }
+                                
+                                <div class="row mb-2">
+                                    <div class="col-4"><strong>Profession:</strong></div>
+                                    <div class="col-8">@user.sProfessionalStatus</div>
+                                </div>
+                                
+                                @if (!string.IsNullOrEmpty(user.sBusinessOrCompanyName))
+                                {
+                                    <div class="row mb-2">
+                                        <div class="col-4"><strong>Company:</strong></div>
+                                        <div class="col-8">@user.sBusinessOrCompanyName</div>
+                                    </div>
+                                }
+                                <div class="row mb-2">
+                                    <div class="col-4"><strong>Current City:</strong></div>
+                                    <div class="col-8 city-name">@user.sCity</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            <div class="col-12">
+                <div class="alert alert-info text-center" role="alert">
+                    <h4 class="alert-heading">No Batchmates Found</h4>
+                    <p>There are currently no approved alumni in the system.</p>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        function filterUsers() {
+            const input = document.getElementById('searchInput');
+            const filter = input.value.toLowerCase();
+            const userList = document.getElementById('userList');
+            const searchResults = document.getElementById('searchResults');
+
+            if (filter) {
+                searchResults.innerHTML = '';
+                userList.style.display = 'none';
+
+                const users = Array.from(userList.children);
+                const filteredUsers = users.filter(user => {
+                    const cardContent = user.textContent.toLowerCase();
+                    return cardContent.includes(filter);
+                });
+
+                if (filteredUsers.length > 0) {
+                    filteredUsers.forEach(user => {
+                        const clonedUser = user.cloneNode(true);
+                        searchResults.appendChild(clonedUser);
+                    });
+                    searchResults.style.display = 'flex';
+                    searchResults.className = 'row mt-2';
+                } else {
+                    searchResults.innerHTML = '<div class="col-12"><div text-center">No results found.</div></div>';
+                    searchResults.style.display = 'block';
+                }
+            } else {
+                searchResults.innerHTML = '';
+                searchResults.style.display = 'none';
+                userList.style.display = 'flex';
+            }
+        }
+
+        function filterUsersByDivision() {
+            const searchInput = document.getElementById('searchByDivision');
+            const filter = searchInput.value.toLowerCase();
+            const userList = document.getElementById('userList');
+            const cards = userList.querySelectorAll('.col-lg-4');
+
+            cards.forEach(card => {
+                const divisionElement = card.querySelector('.user-details .row:nth-child(3) .col-8');
+                if (divisionElement) {
+                    const division = divisionElement.textContent.toLowerCase();
+                    
+                    if (division.includes(filter)) {
+                        card.style.display = '';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+}
+
+

@@ -1,0 +1,83 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = BComAlumniReunionApp
+build_property.RootNamespace = BComAlumniReunionApp
+build_property.ProjectDir = /Users/soham/Library/Mobile Documents/com~apple~CloudDocs/BComAlumniReunionApp/
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = /Users/soham/Library/Mobile Documents/com~apple~CloudDocs/BComAlumniReunionApp
+build_property._RazorSourceGeneratorDebug = 
+
+[/Users/soham/Library/Mobile Documents/com~apple~CloudDocs/BComAlumniReunionApp/Views/Admin/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtaW4vSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/soham/Library/Mobile Documents/com~apple~CloudDocs/BComAlumniReunionApp/Views/Admin/SignIn.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtaW4vU2lnbkluLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/soham/Library/Mobile Documents/com~apple~CloudDocs/BComAlumniReunionApp/Views/Admin/ViewDetails.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtaW4vVmlld0RldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/soham/Library/Mobile Documents/com~apple~CloudDocs/BComAlumniReunionApp/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/soham/Library/Mobile Documents/com~apple~CloudDocs/BComAlumniReunionApp/Views/Home/OTPAuth.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9PVFBBdXRoLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/soham/Library/Mobile Documents/com~apple~CloudDocs/BComAlumniReunionApp/Views/Home/RegistrationForm.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9SZWdpc3RyYXRpb25Gb3JtLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/soham/Library/Mobile Documents/com~apple~CloudDocs/BComAlumniReunionApp/Views/Home/Thanks.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9UaGFua3MuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/soham/Library/Mobile Documents/com~apple~CloudDocs/BComAlumniReunionApp/Views/Home/Verify.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9WZXJpZnkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/soham/Library/Mobile Documents/com~apple~CloudDocs/BComAlumniReunionApp/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0Vycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/soham/Library/Mobile Documents/com~apple~CloudDocs/BComAlumniReunionApp/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/soham/Library/Mobile Documents/com~apple~CloudDocs/BComAlumniReunionApp/Views/SignIn/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2lnbkluL0luZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/soham/Library/Mobile Documents/com~apple~CloudDocs/BComAlumniReunionApp/Views/SignIn/PhotoGallery.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2lnbkluL1Bob3RvR2FsbGVyeS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/soham/Library/Mobile Documents/com~apple~CloudDocs/BComAlumniReunionApp/Views/SignIn/SignIn.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2lnbkluL1NpZ25Jbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/soham/Library/Mobile Documents/com~apple~CloudDocs/BComAlumniReunionApp/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/soham/Library/Mobile Documents/com~apple~CloudDocs/BComAlumniReunionApp/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/soham/Library/Mobile Documents/com~apple~CloudDocs/BComAlumniReunionApp/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-gb2gw6q6v0

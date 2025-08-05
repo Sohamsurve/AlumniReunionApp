@@ -1,0 +1,50 @@
+﻿@model BComAlumniReunionApp.Models.tOTPVerificationDto
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<body >
+
+        <div class="container" style="margin-top: 80px;">
+            <div class="card-header shadow text-center">
+                <h1 class="text-center display-4">Declaration</h1>
+            </div>
+            <div class="card-body shadow" style="font-weight: bold;">
+                <p>I hereby declare that:</p>
+                <p>1. I am an alumnus/alumna of the B.Com Batch of 2000 (Division A or B).</p>
+                <p>2. The information provided by me in this registration form is true, complete, and accurate to the best of my knowledge.</p>
+                <p>3. I understand that my registration is subject to verification and approval by the reunion organizing team.</p>
+                <p>4. I consent to my basic information and photos being shared with other approved batchmates for the purpose of reconnecting and coordinating reunion activities.</p>
+                <p>5. I agree not to misuse the platform or the contact details of fellow batchmates for any commercial, political, or unsolicited purposes.</p>
+                <p>6. I understand that my request may be rejected or kept on hold if the information provided is found to be incorrect, incomplete, or unverifiable.</p>
+
+                <input type="checkbox" id="declarationCheckbox" name="declarationCheckbox" required>
+              
+                <label for="declarationCheckbox">I have read and understood the above declaration and I agree to the Terms and Conditions.</label><br>
+                <span id="alert" class="text-danger" style="display:none;">Please agree to the declaration to proceed.</span>
+                <div class="text-center mt-3">
+                    <a id="nextBtn" class="btn btn-primary mt-3" style="width: 350px; height: 40px;">Next</a>
+                </div>
+                
+            </div>
+            
+            
+    </div>
+
+    @section Scripts {
+        @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+                    <script>
+                        document.getElementById("nextBtn").addEventListener("click", function() {
+                            if (!document.getElementById("declarationCheckbox").checked) {
+                                $("#alert").show();
+                                setTimeout(function() {
+                                    $("#alert").fadeOut();
+                                }, 3000);
+                                return false;
+                            }
+                            window.location.href = '@Url.Action("OTPAuth", "Home")';
+                        });
+                    </script>                    
+                
+    }
+</body>

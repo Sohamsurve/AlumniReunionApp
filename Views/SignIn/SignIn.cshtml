@@ -1,0 +1,41 @@
+@model BComAlumniReunionApp.Models.tUserCredentialsDto
+
+@{
+    ViewData["Title"] = "Sign In";
+}
+
+<body class="bg-image">
+    <div class="container-fluid mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card-header shadow text-center" style="background-color: white; border-radius: 10px;">
+                    <h1 class="display-6" style="font-weight: bold;">Sign In</h1>
+                </div>
+                <div class="card-body shadow" style="font-weight: bold;">
+                    <form asp-action="SignIn" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <div class="mb-3 row mt-3">
+                            <div class="col-sm-4 mt-1" style="font-size: larger;">
+                                <label asp-for="sUserID" class="form-label">User ID:</label>
+                            </div>
+                            <div class="col-sm-8">
+                                <input type="text" class="form-control" asp-for="sUserID" placeholder="Enter your User ID" />
+                                <span asp-validation-for="sUserID" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="mb-3 row mt-3">
+                            <div class="col-sm-4 mt-1" style="font-size: larger;">
+                                <label asp-for="sPassword" class="form-label">Password:</label>
+                            </div>
+                            <div class="col-sm-8">
+                                <input type="password" class="form-control" asp-for="sPassword" placeholder="Enter your password" />
+                                <span asp-validation-for="sPassword" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 mt-3">Sign In</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
